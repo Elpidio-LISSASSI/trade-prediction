@@ -1048,6 +1048,7 @@ dependencies = [
     { name = "openpyxl" },
     { name = "pandas" },
     { name = "pyarrow" },
+    { name = "requests" },
     { name = "yfinance" },
 ]
 
@@ -1062,6 +1063,7 @@ requires-dist = [
     { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "pandas", specifier = ">=3.1.2" },
     { name = "pyarrow", specifier = ">=27.0.0" },
+    { name = "requests", specifier = ">=2.34.2" },
     { name = "yfinance", specifier = ">=1.9.0" },
 ]
 
