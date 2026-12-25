@@ -1,26 +1,31 @@
 # appel de la fonction trade_prediction.collecte.telecharger_cours et de la fonction trade_prediction.analyse.calculer_variation
+from trade_prediction.analyse import calculer_perte_maximale, calculer_variation
 from trade_prediction.collecte import telecharger_cours
-from trade_prediction.analyse import calculer_variation
-from trade_prediction.config import SYMBOLES, PERIODE, REFERENCE
+from trade_prediction.config import PERIODE, REFERENCE, SYMBOLES
+from trade_prediction.affichage import afficher_entete, afficher_ligne
 
-# fonction principale
+
 def main():
-    symboles = SYMBOLES
     variations = {}
+    pertes = {}
 
-    for symbole in symboles:
+    for symbole in SYMBOLES:
         cours = telecharger_cours(symbole, PERIODE)
         variations[symbole] = calculer_variation(cours)
+        pertes[symbole] = calculer_perte_maximale(cours)
 
     classement = sorted(variations, key=variations.get, reverse=True)
-    reference = calculer_variation(telecharger_cours(REFERENCE, PERIODE))
 
-    print(f"Période : {PERIODE}")
-    print(f"ETF monde : {reference:+.2f} %")
+    cours_reference = telecharger_cours(REFERENCE, PERIODE)
+    reference = calculer_variation(cours_reference)
+    perte_reference = calculer_perte_maximale(cours_reference)
+
+    afficher_entete(PERIODE)
+    afficher_ligne("ETF monde", reference, 0, perte_reference)
 
     for symbole in classement:
         ecart = variations[symbole] - reference
-        print(f"{symbole} : {variations[symbole]:+.2f} % (écart : {ecart:+.2f} points)")
+        afficher_ligne(symbole, variations[symbole], ecart, pertes[symbole])
 
 if __name__ == "__main__":
     main()
