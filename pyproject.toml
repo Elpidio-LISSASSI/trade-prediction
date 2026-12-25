@@ -7,7 +7,9 @@ authors = [
     { name = "Elpidio16", email = "elpidio-koffi.lissassi.edu@groupe-gema.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "yfinance>=1.9.0",
+]
 
 [project.scripts]
 trade-prediction = "trade_prediction:main"
