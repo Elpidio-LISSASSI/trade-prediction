@@ -20,6 +20,7 @@ dependencies = [
 trade-prediction = "trade_prediction.main:main"
 verifier-donnees = "trade_prediction.verifier:main"
 surveiller       = "trade_prediction.surveiller:main"
+veilleur         = "trade_prediction.veilleur:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
