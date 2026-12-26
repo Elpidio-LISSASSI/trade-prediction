@@ -9,6 +9,7 @@ from trade_prediction.direct import mesurer_mouvement_direct
 from trade_prediction.envoi import envoyer_message
 from trade_prediction.memoire import charger_memoire, enregistrer_memoire, garder_nouvelles
 from trade_prediction.messages import rediger_message
+from trade_prediction.bilan import bilan_a_envoyer, lire_heure, noter_bilan
 
 PAUSE_SECONDES = 300
 AGE_MAXIMUM = 30
@@ -40,6 +41,12 @@ def faire_un_tour():
 
     if not nouvelles.empty:
         envoyer_message(rediger_message(nouvelles))
+        enregistrer_memoire(memoire)
+
+    maintenant = lire_heure()
+    if bilan_a_envoyer(memoire, maintenant):
+        envoyer_message(f"Toujours en veille : {len(frais)} prix récents.")
+        noter_bilan(memoire, maintenant)
         enregistrer_memoire(memoire)
 
     journal.info("%d prix récents, %d nouvelles alertes", len(frais), len(nouvelles))
