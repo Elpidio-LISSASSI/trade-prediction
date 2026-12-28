@@ -10,6 +10,7 @@ from trade_prediction.envoi import envoyer_message
 from trade_prediction.memoire import charger_memoire, enregistrer_memoire, garder_nouvelles
 from trade_prediction.messages import rediger_alertes, rediger_bilan
 from trade_prediction.bilan import bilan_a_envoyer, lire_heure, noter_bilan
+from trade_prediction.investir import investir
 
 PAUSE_SECONDES = 300
 AGE_MAXIMUM = 30
@@ -50,6 +51,7 @@ def faire_un_tour():
         enregistrer_memoire(memoire)
 
     journal.info("%d prix récents, %d nouvelles alertes", len(frais), len(nouvelles))
+    investir()
 
 
 def main():

@@ -34,3 +34,9 @@ NOMS = {
     "NFLX": "Netflix",
     "BABA": "Alibaba",
 }
+
+DOW_JONES_2017 = [
+    "AAPL", "AXP", "BA", "CAT", "CSCO", "CVX", "DIS", "GE", "GS", "HD",
+    "IBM", "INTC", "JNJ", "JPM", "KO", "MCD", "MMM", "MRK", "MSFT", "NKE",
+    "PFE", "PG", "RTX", "TRV", "UNH", "V", "VZ", "WMT", "XOM",
+]

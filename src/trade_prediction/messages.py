@@ -36,3 +36,14 @@ def rediger_bilan(mouvements):
     lignes = [rediger_prix(symbole, ligne) for symbole, ligne in classement.iterrows()]
     conseil = "Conseil : aucun signal d'achat validé pour l'instant."
     return "\n".join(["BILAN DU JOUR", *lignes, "", conseil])
+
+
+def rediger_achat(compte, quantite, prix, valeur):
+    return "\n".join(
+        [
+            "PORTEFEUILLE FICTIF",
+            f"Parts d'ETF monde achetées : {quantite} à {prix:.2f} €",
+            f"Total versé : {compte['Verse']:.2f} €",
+            f"Valeur : {valeur:.2f} €, dont {compte['Especes']:.2f} € en attente",
+        ]
+    )
