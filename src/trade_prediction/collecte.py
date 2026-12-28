@@ -2,6 +2,7 @@
 import yfinance as yf
 
 from trade_prediction.stockage import charger_cours, enregistrer_cours, est_a_jour
+from trade_prediction.essais import reessayer
 
 
 def telecharger_cours(symbole, periode):
@@ -19,6 +20,7 @@ def obtenir_cours(symbole, periode):
     if est_a_jour(symbole, periode):
         return charger_cours(symbole, periode)
 
-    cours = telecharger_cours(symbole, periode)
+    cours = reessayer(lambda: telecharger_cours(symbole, periode))
     enregistrer_cours(symbole, periode, cours)
+    
     return cours
