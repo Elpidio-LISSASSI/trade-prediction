@@ -24,10 +24,11 @@ def mesurer_mouvement_direct(symbole, duree=60):
     habituel = cours_passes.pct_change().abs().tail(duree).median() * 100
 
     return {
+        "Jour": str(heure.date()),
+        "Prix": round(prix, 2),
         "Heure": heure.tz_convert("Europe/Paris").strftime("%d/%m %H:%M"),
         "Age (min)": round(age.total_seconds() / 60),
         "Variation (%)": round(variation, 2),
         "Habituel (%)": round(habituel, 2),
         "Ampleur": round(variation / habituel, 2),
-        "Jour": str(heure.date()),
     }
