@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Trade Prediction</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Trade Prediction</h1>
+      <p id="fraicheur" role="status">Chargement…</p>
+    </header>
+ 
+    <section class="compte" aria-labelledby="titre-compte">
+      <h2 id="titre-compte">Portefeuille fictif</h2>
+      <p class="valeur" id="valeur"></p>
+      <p id="gain"></p>
+      <dl id="details"></dl>
+    </section>
+ 
+    <section class="monde" aria-labelledby="titre-monde">
+      <div class="entete">
+        <h2 id="titre-monde">ETF monde</h2>
+        <div class="periodes" role="group" aria-label="Période affichée">
+          <button type="button" data-jours="21">1 mois</button>
+          <button type="button" data-jours="126">6 mois</button>
+          <button type="button" data-jours="252" aria-pressed="true">1 an</button>
+        </div>
+      </div>
+      <p id="lecture"></p>
+      <div id="courbe-monde"></div>
+    </section>
+ 
+    <section class="titres" aria-labelledby="titre-titres">
+      <h2 id="titre-titres">Mouvements du jour</h2>
+      <p class="aide">Touche un titre pour voir son dernier mois.</p>
+      <div id="liste"></div>
+    </section>
+  </main>
+</body>
+</html>
+ 

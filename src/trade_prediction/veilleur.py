@@ -15,6 +15,7 @@ from trade_prediction.memoire import (
     garder_nouvelles,
 )
 from trade_prediction.messages import rediger_alertes, rediger_bilan
+from trade_prediction.tableau import publier_tableau
 
 PAUSE_SECONDES = 300
 AGE_MAXIMUM = 30
@@ -56,6 +57,7 @@ def faire_un_tour():
 
     journal.info("%d prix récents, %d nouvelles alertes", len(frais), len(nouvelles))
     investir()
+    publier_tableau(mouvements)
 
 
 def main():

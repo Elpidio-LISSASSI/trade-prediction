@@ -1,0 +1,92 @@
+:root {
+  --fond: #e6edf2;
+  --surface: #ffffff;
+  --encre: #13263a;
+  --discret: #52677a;
+  --trait: #cbd6df;
+  --repere: #2563a8;
+  --hausse: #0f8465;
+  --baisse: #c43d35;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #10202f;
+    --surface: #1a2f42;
+    --encre: #eaf1f6;
+    --discret: #a3b6c6;
+    --trait: #35506a;
+    --repere: #4a8fd6;
+    --hausse: #3dbb98;
+    --baisse: #e2574d;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--fond);
+  color: var(--encre);
+  font: 1rem/1.5 "Avenir Next", Avenir, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  display: grid;
+  gap: 2rem;
+  max-width: 68rem;
+  margin: auto;
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+/* Textes */
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+h1 { font-size: 1rem; font-weight: 600; }
+h2 { font-size: 1.125rem; font-weight: 600; }
+#fraicheur, #lecture, .aide, dt { color: var(--discret); font-size: 0.9rem; }
+#fraicheur.retard { color: var(--baisse); font-weight: 600; }
+
+/* Portefeuille */
+.valeur { font-size: clamp(3rem, 14vw, 5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
+dl { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 1.25rem; }
+dd { font-weight: 600; }
+
+/* ETF monde */
+.monde { background: var(--surface); border-radius: 1.25rem; padding: 1.25rem; }
+.entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.periodes { display: flex; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.periodes button { min-height: 2.75rem; padding: 0 0.7rem; color: var(--discret); border-bottom: 2px solid transparent; }
+.periodes button[aria-pressed="true"] { color: var(--encre); font-weight: 600; border-color: var(--repere); }
+:focus-visible { outline: 2px solid var(--repere); outline-offset: 2px; border-radius: 4px; }
+
+/* Courbes */
+svg { display: block; width: 100%; overflow: visible; }
+#courbe-monde svg { height: 13rem; margin-top: 0.75rem; touch-action: pan-y; }
+.detail svg { height: 5rem; }
+.ligne { fill: none; stroke: var(--repere); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.curseur { stroke: var(--discret); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+/* Mouvements du jour */
+.aide { margin-bottom: 0.75rem; }
+details { border-top: 1px solid var(--trait); }
+summary { display: grid; grid-template-columns: 6rem 1fr 4.5rem; align-items: center; gap: 0.5rem; min-height: 3rem; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.nom { font-weight: 600; }
+.pourcentage { text-align: right; }
+.balance { position: relative; height: 0.75rem; }
+.balance::before { content: ""; position: absolute; left: 50%; top: -0.6rem; bottom: -0.6rem; width: 1px; background: var(--trait); }
+.barre { position: absolute; height: 100%; transition: width 0.4s; }
+.barre.hausse { left: calc(50% + 1px); background: var(--hausse); border-radius: 0 4px 4px 0; }
+.barre.baisse { right: 50%; background: var(--baisse); border-radius: 4px 0 0 4px; }
+.detail { display: grid; gap: 0.75rem; padding: 0.25rem 0 1.25rem; }
+
+/* Grand écran */
+@media (min-width: 52rem) {
+  main { grid-template-columns: 1fr 1.6fr; gap: 2.5rem 3rem; padding-top: 2.5rem; }
+  header, .titres { grid-column: 1 / -1; }
+  #liste { columns: 2; column-gap: 3rem; }
+  details { break-inside: avoid; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

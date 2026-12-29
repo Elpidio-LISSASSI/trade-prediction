@@ -14,9 +14,13 @@ def rediger_message(alertes):
     lignes = [rediger_ligne(symbole, alerte) for symbole, alerte in alertes.iterrows()]
     return "\n".join(lignes)
 
+def trouver_devise(symbole):
+    return "€" if "." in symbole or symbole.endswith("-EUR") else "$"
+
+
 def rediger_prix(symbole, mouvement):
     nom = NOMS.get(symbole, symbole)
-    devise = "€" if "." in symbole or symbole.endswith("-EUR") else "$"
+    devise = trouver_devise(symbole)
     prix = mouvement["Prix"]
     variation = mouvement["Variation (%)"]
     return f"{nom} : {prix:.2f} {devise} ({variation:+.1f} %) le {mouvement['Heure']}"
