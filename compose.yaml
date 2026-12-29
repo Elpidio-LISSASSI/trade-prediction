@@ -3,11 +3,32 @@ services:
     build: .
     init: true
     restart: unless-stopped
+    mem_limit: 512m
     env_file: .env
     environment:
       TZ: Europe/Paris
     volumes:
       - donnees:/app/data
+      - tableau:/app/data/tableau
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    mem_limit: 64m
+    read_only: true
+    tmpfs: /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "${ADRESSE_VPN:?}:8083:8080"
+      - "${ADRESSE_MAISON:?}:8083:8080"
+    volumes:
+      - tableau:/usr/share/nginx/html/donnees:ro
     logging:
       driver: json-file
       options:
@@ -16,3 +37,4 @@ services:
 
 volumes:
   donnees:
+  tableau:

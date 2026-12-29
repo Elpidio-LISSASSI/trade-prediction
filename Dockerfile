@@ -11,7 +11,7 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY src ./src
 RUN uv sync --locked --no-dev
 
-RUN useradd --create-home veilleur && mkdir data && chown veilleur data
+RUN useradd --create-home veilleur && mkdir -p data/tableau && chown -R veilleur data
 USER veilleur
 
 CMD ["/app/.venv/bin/veilleur"]
