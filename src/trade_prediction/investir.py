@@ -1,11 +1,13 @@
 from datetime import timedelta
 
 from trade_prediction.bilan import lire_heure
+from trade_prediction.collecte import obtenir_cours
 from trade_prediction.compte import acheter, calculer_valeur, verser
-from trade_prediction.config import REFERENCE
+from trade_prediction.config import PERIODE, REFERENCE
+from trade_prediction.conseils import preparer_conseil
 from trade_prediction.direct import lire_dernier_prix
 from trade_prediction.envoi import envoyer_message
-from trade_prediction.messages import rediger_achat
+from trade_prediction.messages import rediger_achat, rediger_conseil
 from trade_prediction.registre import charger_compte, enregistrer_compte
 
 MONTANT_MENSUEL = 200
@@ -23,6 +25,17 @@ def acheter_du_mois(compte, prix, maintenant):
     return quantite
 
 
+def suivre_conseil(compte, cours, prix, maintenant):
+    budget = compte["Especes"] + MONTANT_MENSUEL
+    conseil = preparer_conseil(cours, prix, budget)
+
+    quantite = acheter_du_mois(compte, prix, maintenant)
+    valeur = calculer_valeur(compte, {REFERENCE: prix})
+
+    achat = rediger_achat(compte, quantite, prix, valeur)
+    return f"{rediger_conseil(conseil)}\n\n{achat}"
+
+
 def investir():
     compte = charger_compte()
     maintenant = lire_heure()
@@ -34,8 +47,7 @@ def investir():
     if maintenant - heure > AGE_MAXIMUM:
         return
 
-    quantite = acheter_du_mois(compte, prix, maintenant)
+    cours = obtenir_cours(REFERENCE, PERIODE)
+    message = suivre_conseil(compte, cours, prix, maintenant)
     enregistrer_compte(compte)
-
-    valeur = calculer_valeur(compte, {REFERENCE: prix})
-    envoyer_message(rediger_achat(compte, quantite, prix, valeur))
+    envoyer_message(message)
