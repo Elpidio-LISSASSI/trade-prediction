@@ -1,8 +1,8 @@
 # Import des bibliothèques
 import yfinance as yf
 
-from trade_prediction.stockage import charger_cours, enregistrer_cours, est_a_jour
 from trade_prediction.essais import reessayer
+from trade_prediction.stockage import charger_cours, enregistrer_cours, est_a_jour
 
 
 def telecharger_cours(symbole, periode):

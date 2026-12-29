@@ -1,5 +1,6 @@
 from trade_prediction.config import NOMS
 
+
 def rediger_ligne(symbole, alerte):
     sens = "monte" if alerte["Variation (%)"] > 0 else "baisse"
     variation = abs(alerte["Variation (%)"])

@@ -1,7 +1,5 @@
 import pandas as pd
 
-from trade_prediction.preuves import etudier_suites
-from trade_prediction.preuves import comparer_au_marche, etudier_suites
 from trade_prediction.preuves import comparer_au_marche, etudier_suites, tirer_au_hasard
 
 

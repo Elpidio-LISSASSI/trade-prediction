@@ -1,6 +1,7 @@
 from pathlib import Path
-from matplotlib.ticker import LogFormatter
+
 import matplotlib.pyplot as plt
+from matplotlib.ticker import LogFormatter
 
 DOSSIER = Path("data/graphiques")
 

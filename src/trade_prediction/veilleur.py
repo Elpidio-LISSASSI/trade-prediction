@@ -4,13 +4,17 @@ import time
 import pandas as pd
 
 from trade_prediction.alertes import trouver_alertes
+from trade_prediction.bilan import bilan_a_envoyer, lire_heure, noter_bilan
 from trade_prediction.config import SYMBOLES, SYMBOLES_CRYPTO
 from trade_prediction.direct import mesurer_mouvement_direct
 from trade_prediction.envoi import envoyer_message
-from trade_prediction.memoire import charger_memoire, enregistrer_memoire, garder_nouvelles
-from trade_prediction.messages import rediger_alertes, rediger_bilan
-from trade_prediction.bilan import bilan_a_envoyer, lire_heure, noter_bilan
 from trade_prediction.investir import investir
+from trade_prediction.memoire import (
+    charger_memoire,
+    enregistrer_memoire,
+    garder_nouvelles,
+)
+from trade_prediction.messages import rediger_alertes, rediger_bilan
 
 PAUSE_SECONDES = 300
 AGE_MAXIMUM = 30

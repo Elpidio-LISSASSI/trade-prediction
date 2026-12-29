@@ -1,5 +1,6 @@
-import pandas as pd
 import numpy as np
+import pandas as pd
+
 
 def etudier_suites(cours, jours=20, duree=60):
     prix = cours["Close"]
