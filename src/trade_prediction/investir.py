@@ -6,9 +6,9 @@ from trade_prediction.compte import acheter, calculer_valeur, verser
 from trade_prediction.config import PERIODE, REFERENCE
 from trade_prediction.conseils import preparer_conseil
 from trade_prediction.direct import lire_dernier_prix
-from trade_prediction.envoi import envoyer_message
+from trade_prediction.envoi import envoyer_fichier, envoyer_message
 from trade_prediction.messages import rediger_achat, rediger_conseil
-from trade_prediction.registre import charger_compte, enregistrer_compte
+from trade_prediction.registre import FICHIER, charger_compte, enregistrer_compte
 
 MONTANT_MENSUEL = 200
 AGE_MAXIMUM = timedelta(minutes=30)
@@ -51,3 +51,6 @@ def investir():
     message = suivre_conseil(compte, cours, prix, maintenant)
     enregistrer_compte(compte)
     envoyer_message(message)
+    enregistrer_compte(compte)
+    envoyer_message(message)
+    envoyer_fichier(FICHIER, "Sauvegarde du compte fictif")
