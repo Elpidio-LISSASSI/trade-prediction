@@ -6,6 +6,7 @@ from trade_prediction.collecte import obtenir_cours
 from trade_prediction.compte import calculer_valeur
 from trade_prediction.config import NOMS, PERIODE, REFERENCE
 from trade_prediction.direct import lire_dernier_prix
+from trade_prediction.historique import noter_valeur
 from trade_prediction.messages import trouver_devise
 from trade_prediction.registre import charger_compte
 
@@ -48,18 +49,21 @@ def enregistrer_tableau(tableau, fichier=FICHIER):
 
 
 def publier_tableau(mouvements):
+    maintenant = lire_heure()
     prix, _ = lire_dernier_prix(REFERENCE)
+    compte = preparer_compte(charger_compte(), prix)
+    historique = noter_valeur(maintenant.date(), compte["valeur"], compte["verse"])
     titres = [
         preparer_titre(symbole, mouvement, obtenir_cours(symbole, PERIODE))
         for symbole, mouvement in mouvements.iterrows()
     ]
+    cours_reference = obtenir_cours(REFERENCE, PERIODE)
     enregistrer_tableau(
         {
-            "mis_a_jour": lire_heure().isoformat(),
-            "compte": preparer_compte(charger_compte(), prix),
-            "reference": preparer_courbe(
-                obtenir_cours(REFERENCE, PERIODE), JOURS_REFERENCE
-            ),
+            "mis_a_jour": maintenant.isoformat(),
+            "compte": compte,
+            "historique": historique,
+            "reference": preparer_courbe(cours_reference, JOURS_REFERENCE),
             "titres": titres,
         }
     )
