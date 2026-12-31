@@ -80,13 +80,25 @@ function afficherMonde() {
   lirePoint(points, points.length - 1);
 }
 
-function afficherCompte({ valeur, verse, especes, parts }) {
+function creerPlacement({ nom, parts, investi, valeur, gain, gain_pourcent }) {
+  const ligne = creer("li", "placement");
+  const signe = gain > 0 ? "+" : "";
+  ligne.append(
+    creer("strong", "", nom),
+    creer("strong", "", euros.format(valeur)),
+    creer("span", "aide", `${parts} part${parts > 1 ? "s" : ""}, ${euros.format(investi)} investis`),
+    creer("span", gain < 0 ? "perte" : "gain", `${signe}${euros.format(gain)} (${pourcent.format(gain_pourcent)} %)`),
+  );
+  return ligne;
+}
+
+function afficherCompte({ valeur, verse, especes, placements = [] }) {
   const gain = valeur - verse;
   trouver("valeur").textContent = euros.format(valeur);
   trouver("gain").textContent =
     `${euros.format(Math.abs(gain))} de ${gain < 0 ? "moins" : "plus"} que l'argent versé`;
 
-  const details = { "Versé": euros.format(verse), "Parts d'ETF": parts, "En attente": euros.format(especes) };
+  const details = { "Versé": euros.format(verse), "En attente": euros.format(especes) };
   trouver("details").replaceChildren(
     ...Object.entries(details).map(([nom, contenu]) => {
       const bloc = creer("div", "");
@@ -94,6 +106,7 @@ function afficherCompte({ valeur, verse, especes, parts }) {
       return bloc;
     }),
   );
+  trouver("placements").replaceChildren(...placements.map(creerPlacement));
 }
 
 function afficherHistorique(historique) {

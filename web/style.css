@@ -51,6 +51,14 @@ h2 { font-size: 1.125rem; font-weight: 600; }
 dl { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin-top: 1.25rem; }
 dd { font-weight: 600; }
 
+#placements { list-style: none; padding: 0; margin-top: 1.25rem; }
+.placement { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: 0.6rem 0; border-top: 1px solid var(--trait); }
+.placement > :nth-child(even) { text-align: right; }
+.placement .aide { margin: 0; }
+.gain, .perte { font-size: 0.9rem; font-weight: 600; }
+.gain { color: var(--hausse); }
+.perte { color: var(--baisse); }
+
 /* ETF monde */
 .monde { background: var(--surface); border-radius: 1.25rem; padding: 1.25rem; }
 .entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
