@@ -19,29 +19,29 @@ def trouver_devise(symbole):
     return "€" if "." in symbole or symbole.endswith("-EUR") else "$"
 
 
-def rediger_prix(symbole, mouvement):
+def rediger_mouvement(symbole, alerte):
+    sens = "monte" if alerte["Variation (%)"] > 0 else "baisse"
+    variation = f"{abs(alerte['Variation (%)']):.1f}".replace(".", ",")
+    ampleur = abs(alerte["Ampleur"])
     nom = NOMS.get(symbole, symbole)
-    devise = trouver_devise(symbole)
-    prix = mouvement["Prix"]
-    variation = mouvement["Variation (%)"]
-    return f"{nom} : {prix:.2f} {devise} ({variation:+.1f} %) le {mouvement['Heure']}"
+    return f"- {nom} {sens} de {variation} %, {ampleur:.0f} fois plus que d'habitude"
 
 
 def rediger_alertes(alertes):
-    lignes = ["MOUVEMENT INHABITUEL"]
+    return "\n".join(
+        [
+            "MOUVEMENT INHABITUEL",
+            *(
+                rediger_mouvement(symbole, alerte)
+                for symbole, alerte in alertes.iterrows()
+            ),
+            "",
+            "À FAIRE : rien.",
+            "Dans tes tests, acheter après une forte hausse ou une forte chute",
+            "n'a pas donné d'avantage assez net. Ce message t'informe, c'est tout.",
+        ]
+    )
 
-    for symbole, alerte in alertes.iterrows():
-        ampleur = abs(alerte["Ampleur"])
-        lignes.append(f"{rediger_prix(symbole, alerte)}, {ampleur:.0f} fois l'habitude")
-
-    return "\n".join(lignes)
-
-
-def rediger_bilan(mouvements):
-    classement = mouvements.sort_values("Variation (%)", ascending=False)
-    lignes = [rediger_prix(symbole, ligne) for symbole, ligne in classement.iterrows()]
-    conseil = "Conseil : un achat d'ETF monde par mois, rien d'autre pour l'instant."
-    return "\n".join(["BILAN DU JOUR", *lignes, "", conseil])
 
 
 def ecrire_euros(montant, signe=""):

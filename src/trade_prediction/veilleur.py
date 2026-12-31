@@ -14,7 +14,8 @@ from trade_prediction.memoire import (
     enregistrer_memoire,
     garder_nouvelles,
 )
-from trade_prediction.messages import rediger_alertes, rediger_bilan
+from trade_prediction.messages import rediger_alertes
+from trade_prediction.point import preparer_point
 from trade_prediction.tableau import publier_tableau
 
 PAUSE_SECONDES = 300
@@ -51,7 +52,7 @@ def faire_un_tour():
 
     maintenant = lire_heure()
     if bilan_a_envoyer(memoire, maintenant):
-        envoyer_message(rediger_bilan(mouvements))
+        envoyer_message(preparer_point(mouvements, maintenant))
         noter_bilan(memoire, maintenant)
         enregistrer_memoire(memoire)
 
