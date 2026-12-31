@@ -5,6 +5,7 @@ import pandas as pd
 from trade_prediction.tableau import (
     enregistrer_tableau,
     preparer_compte,
+    preparer_repartition,
     preparer_titre,
 )
 
@@ -39,3 +40,14 @@ def test_un_titre_peut_etre_enregistre_puis_relu(tmp_path):
     assert titre["devise"] == "€"
     assert titre["ampleur"] == 1.5
     assert len(titre["courbe"]) == 30
+
+
+def test_la_repartition_compare_a_l_objectif():
+    compte = {"Verse": 200, "Especes": 67.82, "Actions": {"IWDA.AS": 1}}
+
+    repartition = preparer_repartition(
+        compte, {"IWDA.AS": 132.60, "IEGA.AS": 106.37, "4GLD.DE": 106.99}
+    )
+
+    assert repartition[0] == {"nom": "ETF monde", "part": 66, "objectif": 60}
+    assert repartition[2] == {"nom": "Or", "part": 0, "objectif": 20}

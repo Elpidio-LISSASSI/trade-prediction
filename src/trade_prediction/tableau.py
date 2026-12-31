@@ -4,11 +4,13 @@ from pathlib import Path
 from trade_prediction.bilan import lire_heure
 from trade_prediction.collecte import obtenir_cours
 from trade_prediction.compte import calculer_valeur
-from trade_prediction.config import NOMS, PERIODE, REFERENCE
-from trade_prediction.direct import lire_dernier_prix
+from trade_prediction.config import NOMS, NOMS_PLACEMENTS, PERIODE, REFERENCE
+from trade_prediction.direct import lire_prix
 from trade_prediction.historique import noter_valeur
+from trade_prediction.melange import POIDS
 from trade_prediction.messages import trouver_devise
 from trade_prediction.placements import mesurer_placements
+from trade_prediction.point import rediger_action
 from trade_prediction.registre import charger_compte
 
 FICHIER = Path("data/tableau/tableau.json")
@@ -33,8 +35,18 @@ def preparer_titre(symbole, mouvement, cours):
     }
 
 
-def lire_prix(symboles):
-    return {symbole: float(lire_dernier_prix(symbole)[0]) for symbole in symboles}
+def preparer_repartition(compte, prix):
+    total = calculer_valeur(compte, prix) or 1
+    return [
+        {
+            "nom": NOMS_PLACEMENTS[symbole],
+            "part": round(
+                compte["Actions"].get(symbole, 0) * prix[symbole] / total * 100
+            ),
+            "objectif": round(objectif * 100),
+        }
+        for symbole, objectif in POIDS.items()
+    ]
 
 
 def preparer_compte(compte, prix):
@@ -57,7 +69,8 @@ def enregistrer_tableau(tableau, fichier=FICHIER):
 def publier_tableau(mouvements):
     maintenant = lire_heure()
     compte_brut = charger_compte()
-    compte = preparer_compte(compte_brut, lire_prix(compte_brut["Actions"]))
+    prix = lire_prix(POIDS.index)
+    compte = preparer_compte(compte_brut, prix)
     historique = noter_valeur(maintenant.date(), compte["valeur"], compte["verse"])
     titres = [
         preparer_titre(symbole, mouvement, obtenir_cours(symbole, PERIODE))
@@ -67,6 +80,8 @@ def publier_tableau(mouvements):
     enregistrer_tableau(
         {
             "mis_a_jour": maintenant.isoformat(),
+            "conseil": "\n".join(rediger_action(compte_brut, prix, maintenant)),
+            "repartition": preparer_repartition(compte_brut, prix),
             "compte": compte,
             "historique": historique,
             "reference": preparer_courbe(cours_reference, JOURS_REFERENCE),

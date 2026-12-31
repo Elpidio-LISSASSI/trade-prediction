@@ -1,11 +1,11 @@
 from trade_prediction.config import NOMS
+from trade_prediction.direct import lire_prix
 from trade_prediction.investir import MONTANT_MENSUEL, achat_a_faire
 from trade_prediction.melange import POIDS
 from trade_prediction.messages import ecrire_euros
 from trade_prediction.placements import NOMS_PLACEMENTS, mesurer_placements
 from trade_prediction.registre import charger_compte
 from trade_prediction.repartition import choisir_achats
-from trade_prediction.tableau import lire_prix
 
 
 def rediger_achats_prevus(compte, prix):

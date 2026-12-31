@@ -13,6 +13,9 @@ def lire_dernier_prix(symbole):
 
     return prix.iloc[-1], prix.index[-1]
 
+def lire_prix(symboles):
+    return {symbole: float(lire_dernier_prix(symbole)[0]) for symbole in symboles}
+
 
 def mesurer_mouvement_direct(symbole, duree=60):
     prix, heure = lire_dernier_prix(symbole)
