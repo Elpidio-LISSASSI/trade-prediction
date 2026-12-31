@@ -18,9 +18,9 @@ function creer(balise, classe, texte = "") {
   return element;
 }
 
-function tracerCourbe(points) {
+function tracerCourbe(points, reference = []) {
   const prix = points.map(([, valeur]) => valeur);
-  const [bas, haut] = [Math.min(...prix), Math.max(...prix)];
+  const [bas, haut] = [Math.min(...prix, ...reference), Math.max(...prix, ...reference)];
   const x = (i) => (i / Math.max(points.length - 1, 1)) * 100;
   const y = (valeur) => 96 - ((valeur - bas) / (haut - bas || 1)) * 92;
 
@@ -30,10 +30,15 @@ function tracerCourbe(points) {
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", `De ${nombre.format(prix[0])} à ${nombre.format(prix.at(-1))}`);
 
-  const ligne = document.createElementNS(svg.namespaceURI, "polyline");
-  ligne.setAttribute("class", "ligne");
-  ligne.setAttribute("points", prix.map((valeur, i) => `${x(i)},${y(valeur)}`).join(" "));
-  svg.append(ligne);
+  const tracer = (valeurs, classe) => {
+    const ligne = document.createElementNS(svg.namespaceURI, "polyline");
+    ligne.setAttribute("class", classe);
+    ligne.setAttribute("points", valeurs.map((valeur, i) => `${x(i)},${y(valeur)}`).join(" "));
+    svg.append(ligne);
+  };
+
+  tracer(reference, "versements");
+  tracer(prix, "ligne");
   return svg;
 }
 
@@ -91,6 +96,20 @@ function afficherCompte({ valeur, verse, especes, parts }) {
   );
 }
 
+function afficherHistorique(historique) {
+  const jours = Object.keys(historique).sort();
+  if (jours.length < 2) {
+    trouver("courbe-compte").textContent = "La courbe apparaîtra dès le deuxième jour.";
+    return;
+  }
+
+  const valeurs = jours.map((date) => [date, historique[date].valeur]);
+  const versements = jours.map((date) => historique[date].verse);
+  const legende = creer("p", "aide", "Trait plein : valeur. Pointillés : argent versé.");
+  trouver("courbe-compte").replaceChildren(tracerCourbe(valeurs, versements), legende);
+}
+
+
 function creerTitre(titre, maximum) {
   const sens = titre.variation < 0 ? "baisse" : "hausse";
   const barre = creer("span", `barre ${sens}`);
@@ -146,6 +165,7 @@ async function actualiser() {
     if (recu.mis_a_jour !== tableau?.mis_a_jour) {
       tableau = recu;
       afficherCompte(tableau.compte);
+      afficherHistorique(tableau.historique);
       afficherMonde();
       afficherTitres(tableau.titres);
     }

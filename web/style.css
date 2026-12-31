@@ -64,6 +64,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 svg { display: block; width: 100%; overflow: visible; }
 #courbe-monde svg { height: 13rem; margin-top: 0.75rem; touch-action: pan-y; }
 .detail svg { height: 5rem; }
+#courbe-compte { margin-top: 1.25rem; color: var(--discret); font-size: 0.9rem; }
+#courbe-compte svg { height: 7rem; margin-bottom: 0.5rem; }
+.versements { fill: none; stroke: var(--discret); stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
 .ligne { fill: none; stroke: var(--repere); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .curseur { stroke: var(--discret); stroke-width: 1; vector-effect: non-scaling-stroke; }
 
