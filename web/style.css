@@ -88,8 +88,8 @@ summary::-webkit-details-marker { display: none; }
 @media (min-width: 52rem) {
   main { grid-template-columns: 1fr 1.6fr; gap: 2.5rem 3rem; padding-top: 2.5rem; }
   header, .titres { grid-column: 1 / -1; }
-  #liste { columns: 2; column-gap: 3rem; }
-  details { break-inside: avoid; }
+  #liste { display: grid; grid-template-columns: 1fr 1fr; 
+  column-gap: 3rem; align-items: start; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
