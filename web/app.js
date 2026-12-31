@@ -109,6 +109,23 @@ function afficherCompte({ valeur, verse, especes, placements = [] }) {
   trouver("placements").replaceChildren(...placements.map(creerPlacement));
 }
 
+function creerPart({ nom, part, objectif }) {
+  const ligne = creer("li", "part");
+  const barre = creer("span", "remplissage");
+  const repere = creer("span", "objectif");
+  const jauge = creer("span", "jauge");
+  barre.style.width = `${Math.min(part, 100)}%`;
+  repere.style.left = `${objectif}%`;
+  jauge.append(barre, repere);
+  ligne.append(creer("span", "nom", nom), jauge, creer("span", "aide", `${part} %, objectif ${objectif} %`));
+  return ligne;
+}
+
+function afficherConseil({ conseil = "", repartition = [] }) {
+  trouver("conseil").textContent = conseil;
+  trouver("repartition").replaceChildren(...repartition.map(creerPart));
+}
+
 function afficherHistorique(historique) {
   const jours = Object.keys(historique).sort();
   if (jours.length < 2) {
@@ -177,6 +194,7 @@ async function actualiser() {
 
     if (recu.mis_a_jour !== tableau?.mis_a_jour) {
       tableau = recu;
+      afficherConseil(tableau);
       afficherCompte(tableau.compte);
       afficherHistorique(tableau.historique);
       afficherMonde();

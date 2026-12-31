@@ -60,6 +60,14 @@ dd { font-weight: 600; }
 .perte { color: var(--baisse); }
 
 /* ETF monde */
+.conseil { display: grid; gap: 1.25rem 3rem; background: var(--surface); border-radius: 1.25rem; padding: 1.25rem; }
+#conseil { white-space: pre-line; }
+#repartition { list-style: none; padding: 0; }
+.part { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25rem 0.75rem; padding: 0.35rem 0; }
+.part .aide { margin: 0; text-align: right; }
+.jauge { grid-column: 1 / -1; order: 1; position: relative; height: 0.6rem; border-radius: 4px; background: var(--trait); }
+.remplissage { position: absolute; height: 100%; border-radius: 4px; background: var(--repere); }
+.objectif { position: absolute; top: -0.25rem; bottom: -0.25rem; width: 2px; background: var(--encre); }
 .monde { background: var(--surface); border-radius: 1.25rem; padding: 1.25rem; }
 .entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
 .periodes { display: flex; }
@@ -95,9 +103,10 @@ summary::-webkit-details-marker { display: none; }
 /* Grand écran */
 @media (min-width: 52rem) {
   main { grid-template-columns: 1fr 1.6fr; gap: 2.5rem 3rem; padding-top: 2.5rem; }
-  header, .titres { grid-column: 1 / -1; }
-  #liste { display: grid; grid-template-columns: 1fr 1fr; 
-  column-gap: 3rem; align-items: start; }
+  header, .conseil, .titres { grid-column: 1 / -1; }
+  .conseil { grid-template-columns: 1fr 1fr; }
+  .conseil h2 { grid-column: 1 / -1; margin-bottom: -0.75rem; }
+  #liste { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3rem; align-items: start; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
