@@ -37,6 +37,11 @@ function tracerCourbe(points, reference = []) {
     svg.append(ligne);
   };
 
+  const aire = document.createElementNS(svg.namespaceURI, "polygon");
+  aire.setAttribute("class", "aire");
+  aire.setAttribute("points", `0,100 ${prix.map((valeur, i) => `${x(i)},${y(valeur)}`).join(" ")} 100,100`);
+  svg.append(aire);
+
   tracer(reference, "versements");
   tracer(prix, "ligne");
   return svg;
@@ -92,9 +97,23 @@ function creerPlacement({ nom, parts, investi, valeur, gain, gain_pourcent }) {
   return ligne;
 }
 
+function animerValeur(element, arrivee) {
+  const depart = Number(element.dataset.valeur ?? 0);
+  const duree = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 1200;
+  const debut = performance.now();
+  element.dataset.valeur = arrivee;
+
+  requestAnimationFrame(function avancer(instant) {
+    const progres = Math.min(Math.max((instant - debut) / duree, 0), 1);
+    const douceur = 1 - (1 - progres) ** 3;
+    element.textContent = euros.format(depart + (arrivee - depart) * douceur);
+    if (progres < 1) requestAnimationFrame(avancer);
+  });
+}
+
 function afficherCompte({ valeur, verse, especes, placements = [] }) {
   const gain = valeur - verse;
-  trouver("valeur").textContent = euros.format(valeur);
+  animerValeur(trouver("valeur"), valeur);
   trouver("gain").textContent =
     `${euros.format(Math.abs(gain))} de ${gain < 0 ? "moins" : "plus"} que l'argent versé`;
 
@@ -121,8 +140,20 @@ function creerPart({ nom, part, objectif }) {
   return ligne;
 }
 
+function remplirTasse(repartition) {
+  const verre = trouver("verre");
+  if (!verre.children.length) {
+    verre.append(...repartition.map((_, i) => creer("span", `couche couche-${i}`)));
+    verre.getBoundingClientRect();
+  }
+  repartition.forEach(({ part }, i) => { verre.children[i].style.height = `${part}%`; });
+}
+
 function afficherConseil({ conseil = "", repartition = [] }) {
-  trouver("conseil").textContent = conseil;
+  const [decision, ...suite] = conseil.split("\n");
+  trouver("decision").textContent = decision;
+  trouver("conseil").textContent = suite.join("\n");
+  remplirTasse(repartition);
   trouver("repartition").replaceChildren(...repartition.map(creerPart));
 }
 
@@ -138,7 +169,6 @@ function afficherHistorique(historique) {
   const legende = creer("p", "aide", "Trait plein : valeur. Pointillés : argent versé.");
   trouver("courbe-compte").replaceChildren(tracerCourbe(valeurs, versements), legende);
 }
-
 
 function creerTitre(titre, maximum) {
   const sens = titre.variation < 0 ? "baisse" : "hausse";
@@ -184,6 +214,7 @@ function afficherFraicheur() {
     ? `Aucune nouvelle depuis ${minutes} min : vérifie veilleur`
     : `Mis à jour ${minutes < 1 ? "à l'instant" : `il y a ${minutes} min`}`;
   trouver("fraicheur").classList.toggle("retard", enRetard);
+  trouver("tasse").classList.toggle("chaude", !enRetard);
 }
 
 async function actualiser() {
@@ -205,6 +236,7 @@ async function actualiser() {
     console.error(erreur);
     trouver("fraicheur").textContent = "Données injoignables : vérifie le VPN";
     trouver("fraicheur").classList.add("retard");
+    trouver("tasse").classList.remove("chaude");
   }
 }
 
