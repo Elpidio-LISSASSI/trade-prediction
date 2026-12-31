@@ -1,4 +1,5 @@
 from trade_prediction.config import NOMS
+from trade_prediction.placements import NOMS_PLACEMENTS
 
 
 def rediger_ligne(symbole, alerte):
@@ -43,31 +44,36 @@ def rediger_bilan(mouvements):
     return "\n".join(["BILAN DU JOUR", *lignes, "", conseil])
 
 
-def rediger_achat(compte, quantite, prix, valeur):
-    return "\n".join(
-        [
-            "PORTEFEUILLE FICTIF",
-            f"Parts d'ETF monde achetées : {quantite} à {prix:.2f} €",
-            f"Total versé : {compte['Verse']:.2f} €",
-            f"Valeur : {valeur:.2f} €, dont {compte['Especes']:.2f} € en attente",
-        ]
-    )
+def ecrire_euros(montant, signe=""):
+    return f"{montant:{signe}.2f} €".replace(".", ",")
 
-def rediger_conseil(conseil):
-    montant = conseil["Parts"] * conseil["Prix"]
+
+def rediger_achats(achats, prix, compte, placements):
+    ordres = [
+        f"- {NOMS_PLACEMENTS[symbole]} : {quantite} part(s) à {ecrire_euros(prix[symbole])}"
+        for symbole, quantite in achats.items()
+    ]
+    possessions = [
+        f"- {placement['nom']} : {ecrire_euros(placement['valeur'])} "
+        f"({ecrire_euros(placement['gain'], '+')})"
+        for placement in placements
+    ]
+    valeur = compte["Especes"] + sum(placement["valeur"] for placement in placements)
+    gain = ecrire_euros(valeur - compte["Verse"], "+")
+    total = f"Total : {ecrire_euros(valeur)} pour {ecrire_euros(compte['Verse'])} versés ({gain})"
+
     return "\n".join(
         [
-            "CONSEIL DU MOIS",
-            f"Acheter : {conseil['Parts']} part(s) de l'ETF monde",
-            f"Prix : environ {conseil['Prix']:.2f} €",
-            f"Montant : {montant:.2f} € sur {conseil['Budget']:.2f} € disponibles",
+            "ACHATS DU MOIS (argent fictif)",
+            *(ordres or ["Rien ce mois-ci, pas assez d'argent."]),
             "",
-            "Sur les 10 dernières années, en gardant un an :",
-            f"- gagnant {conseil['Annees gagnantes (%)']:.0f} % du temps",
-            f"- résultat typique : {conseil['Annee typique (%)']:+.1f} %",
-            f"- pire année : {conseil['Pire annee (%)']:+.1f} %",
-            f"- pire baisse en route : {conseil['Pire baisse (%)']:.1f} %",
+            "Pourquoi : c'est ce qui manquait le plus pour viser",
+            "60 % d'actions, 20 % d'obligations et 20 % d'or.",
             "",
-            "Le passé ne garantit rien.",
+            "CE QUE TU POSSÈDES",
+            *possessions,
+            f"- En attente : {ecrire_euros(compte['Especes'])}",
+            "",
+            total,
         ]
     )
