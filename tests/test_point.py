@@ -34,5 +34,6 @@ def test_l_alerte_dit_quoi_faire():
 
     message = rediger_alertes(alertes)
 
-    assert "Bitcoin baisse de 4,5 %, 3 fois plus que d'habitude" in message
+    assert "Bitcoin : baisse de 4,5 %, 3 fois plus que d'habitude" in message
     assert "À FAIRE : rien." in message
+    

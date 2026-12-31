@@ -5,7 +5,7 @@ import pandas as pd
 
 from trade_prediction.alertes import trouver_alertes
 from trade_prediction.bilan import bilan_a_envoyer, lire_heure, noter_bilan
-from trade_prediction.config import SYMBOLES, SYMBOLES_CRYPTO
+from trade_prediction.config import NOMS_PLACEMENTS, SYMBOLES, SYMBOLES_CRYPTO
 from trade_prediction.direct import mesurer_mouvement_direct
 from trade_prediction.envoi import envoyer_message
 from trade_prediction.investir import investir
@@ -40,7 +40,7 @@ def mesurer_tout(symboles):
 
 
 def faire_un_tour():
-    mouvements = mesurer_tout([*SYMBOLES, *SYMBOLES_CRYPTO])
+    mouvements = mesurer_tout([*SYMBOLES, *SYMBOLES_CRYPTO, *NOMS_PLACEMENTS])
     frais = mouvements[mouvements["Age (min)"] <= AGE_MAXIMUM]
 
     memoire = charger_memoire()

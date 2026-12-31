@@ -20,11 +20,11 @@ def trouver_devise(symbole):
 
 
 def rediger_mouvement(symbole, alerte):
-    sens = "monte" if alerte["Variation (%)"] > 0 else "baisse"
+    sens = "hausse" if alerte["Variation (%)"] > 0 else "baisse"
     variation = f"{abs(alerte['Variation (%)']):.1f}".replace(".", ",")
     ampleur = abs(alerte["Ampleur"])
     nom = NOMS.get(symbole, symbole)
-    return f"- {nom} {sens} de {variation} %, {ampleur:.0f} fois plus que d'habitude"
+    return f"- {nom} : {sens} de {variation} %, {ampleur:.0f} fois plus que d'habitude"
 
 
 def rediger_alertes(alertes):

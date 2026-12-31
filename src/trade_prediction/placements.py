@@ -1,11 +1,5 @@
 from trade_prediction.compte import FRAIS
-from trade_prediction.config import REFERENCE
-
-NOMS_PLACEMENTS = {
-    "IWDA.AS": "ETF monde",
-    "IEGA.AS": "Obligations d'État",
-    "4GLD.DE": "Or",
-}
+from trade_prediction.config import NOMS_PLACEMENTS, REFERENCE
 
 
 def lire_couts(compte):

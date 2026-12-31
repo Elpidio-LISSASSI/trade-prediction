@@ -18,7 +18,13 @@ REFERENCE = "IWDA.AS"
 TAUX_EURO_DOLLAR = "EURUSD=X"
 PERIODE = "10y"
 
+NOMS_PLACEMENTS = {
+    "IWDA.AS": "ETF monde",
+    "IEGA.AS": "Obligations d'État",
+    "4GLD.DE": "Or",
+}
 NOMS = {
+    **NOMS_PLACEMENTS,
     "MC.PA": "LVMH",
     "ASML.AS": "ASML",
     "SAP.DE": "SAP",
