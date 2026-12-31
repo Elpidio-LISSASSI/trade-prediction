@@ -8,6 +8,7 @@ from trade_prediction.tableau import (
     preparer_titre,
 )
 
+
 def test_preparer_compte_additionne_les_placements():
     compte = {
         "Verse": 400,
