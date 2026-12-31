@@ -49,8 +49,6 @@ def investir():
 
     cours = obtenir_cours(REFERENCE, PERIODE)
     message = suivre_conseil(compte, cours, prix, maintenant)
-    enregistrer_compte(compte)
     envoyer_message(message)
     enregistrer_compte(compte)
-    envoyer_message(message)
     envoyer_fichier(FICHIER, "Sauvegarde du compte fictif")
